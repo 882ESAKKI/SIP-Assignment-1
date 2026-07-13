@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Cards</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            margin: 15px;
+            padding: 0;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            overflow: hidden;
+            display: block;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff4757;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .discount-badge::before {
+            content: "SALE";
+            display: block;
+            font-size: 0.8em;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .original-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 0.95em;
+        }
+
+        .sale-price {
+            color: #ff4757;
+            font-size: 1.5em;
+            font-weight: bold;
+        }
+
+        .buy-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .buy-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Featured Products</h1>
+        <div class="products">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/667eea/ffffff?text=Product+1" alt="Product 1" class="product-image">
+                <div class="discount-badge">-30%</div>
+                <div class="product-info">
+                    <h2 class="product-name">Premium Headphones</h2>
+                    <div class="price-section">
+                        <span class="original-price">$149.99</span>
+                        <span class="sale-price">$104.99</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/764ba2/ffffff?text=Product+2" alt="Product 2" class="product-image">
+                <div class="discount-badge">-25%</div>
+                <div class="product-info">
+                    <h2 class="product-name">Wireless Mouse</h2>
+                    <div class="price-section">
+                        <span class="original-price">$79.99</span>
+                        <span class="sale-price">$59.99</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/ff6b6b/ffffff?text=Product+3" alt="Product 3" class="product-image">
+                <div class="discount-badge">-40%</div>
+                <div class="product-info">
+                    <h2 class="product-name">USB-C Cable</h2>
+                    <div class="price-section">
+                        <span class="original-price">$29.99</span>
+                        <span class="sale-price">$17.99</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/4ecdc4/ffffff?text=Product+4" alt="Product 4" class="product-image">
+                <div class="discount-badge">-20%</div>
+                <div class="product-info">
+                    <h2 class="product-name">Mechanical Keyboard</h2>
+                    <div class="price-section">
+                        <span class="original-price">$199.99</span>
+                        <span class="sale-price">$159.99</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product Card 5 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/ffa502/ffffff?text=Product+5" alt="Product 5" class="product-image">
+                <div class="discount-badge">-35%</div>
+                <div class="product-info">
+                    <h2 class="product-name">4K Webcam</h2>
+                    <div class="price-section">
+                        <span class="original-price">$249.99</span>
+                        <span class="sale-price">$162.49</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Product Card 6 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x250/a8edea/ffffff?text=Product+6" alt="Product 6" class="product-image">
+                <div class="discount-badge">-15%</div>
+                <div class="product-info">
+                    <h2 class="product-name">Phone Stand</h2>
+                    <div class="price-section">
+                        <span class="original-price">$39.99</span>
+                        <span class="sale-price">$33.99</span>
+                    </div>
+                    <button class="buy-btn">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
